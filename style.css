@@ -1,0 +1,194 @@
+@font-face {
+  font-family: Manrope;
+  src: url(manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+:root {
+  --paper: #faf9f5;
+  --ink: #1b2121;
+  --accent: #ed5121;
+  --line: #d6d6ce;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 100%/1.65 Manrope, sans-serif;
+  scroll-padding-top: 24px;
+}
+body { width: min(88%, 1176px); margin: auto }
+a { color: inherit; text-decoration: none; font-weight: 700 }
+a, summary { touch-action: manipulation }
+a:hover, summary:hover em { color: #ae350c }
+:focus-visible { outline: 3px solid #b83408; outline-offset: 5px }
+.skip { position: absolute; top: -100px; background: var(--paper); padding: 10px }
+.skip:focus { top: 5px }
+header, nav, .actions, .brand, .actions a, .button, footer {
+  display: flex;
+  align-items: center;
+}
+header, footer { justify-content: space-between }
+header { padding: 24px 0; font-size: .91rem; border-bottom: 1px solid var(--line) }
+.brand { gap: 12px; font-size: 1.13rem; letter-spacing: -.045em; font-weight: 800 }
+nav { gap: clamp(24px,3vw,46px) }
+nav a, .actions a { padding-block: 10px }
+.button {
+  gap: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 7px;
+  padding: 9px 18px;
+}
+.button:hover, .primary { color: white; background: var(--ink) }
+.actions .primary { padding: 13px 23px; gap: 16px }
+.primary:hover { background: #ad370f; border-color: #ad370f }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round }
+.social { fill: currentColor; stroke: none; width: 21px; height: 21px }
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1, h2, h3 { line-height: 1.16; text-wrap: balance; letter-spacing: -.045em }
+p, dd { color: #484e4d; text-wrap: pretty }
+strong { color: var(--ink); font-weight: 750 }
+section, footer { padding: 72px 0 }
+section + section, footer { border-top: 1px solid var(--line) }
+.hero { display: grid; grid-template-columns: 53% 47%; align-items: center; padding: clamp(40px,4vw,64px) 0 }
+.label, small {
+  font: 600 .76rem/1.55 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.label { display: flex; align-items: center; gap: 13px; color: var(--ink) }
+.label::before { content: ""; width: 32px; height: 3px; background: var(--accent) }
+h1 { font-size: clamp(3rem,6.35vw,5.35rem); letter-spacing: -.058em; word-spacing: .035em; font-weight: 800; margin: 18px 0 22px }
+span, em::after { color: var(--accent) }
+.intro { max-width: 48ch; font-size: clamp(1rem,1.36vw,1.18rem); line-height: 1.75 }
+.intro + .intro { margin-top: 10px }
+.actions { gap: clamp(16px,2.4vw,36px); margin-top: 26px; font-size: .94rem }
+.actions a { gap: 8px }
+.profiles { display: flex; gap: 22px; margin-top: 10px; font-size: .87rem }
+.profiles a { padding: 10px 0 }
+.profiles a:hover { text-decoration: underline; text-underline-offset: 3px }
+.landscape {
+  width: 105%;
+  height: auto;
+  margin-left: -2%;
+  mask-image: radial-gradient(ellipse 69% 65%, black 68%, transparent 99%);
+}
+h2 { font-size: clamp(2rem,3.1vw,2.7rem); letter-spacing: -.06em }
+#work { padding: 40px 0 }
+.cases { margin-top: 26px }
+details { border-top: 1px solid var(--line) }
+summary {
+  display: grid;
+  grid-template-columns: 32% 1fr auto;
+  align-items: center;
+  column-gap: 24px;
+  cursor: pointer;
+  list-style: none;
+  padding: 30px 0;
+}
+summary::-webkit-details-marker { display: none }
+small { display: block; color: #5a605e; font-size: .72rem; letter-spacing: .06em }
+summary b { grid-area: 2 / 1 / 4; font-size: clamp(1.5rem,2.7vw,2.3rem); letter-spacing: -.06em; font-weight: 700 }
+summary h3 { grid-area: 1 / 2 / 3; align-self: end; font-size: 1.35rem }
+summary p { grid-area: 3 / 2; font-size: .96rem; margin-top: 6px; max-width: 57ch }
+em { grid-area: 1 / 3 / 4; font-size: 0 }
+em::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font: 400 26px/1 Manrope, sans-serif;
+  color: inherit;
+  border: 1px solid #bbbdb7;
+  border-radius: 50%;
+}
+details[open] em::after { content: "−" }
+details > p { margin: 0 8% 16px calc(32% + 24px); max-width: 62ch }
+details > p:last-child { margin-bottom: 36px }
+.split { display: grid; grid-template-columns: 32% 1fr; gap: 24px }
+.split > div { max-width: 70ch }
+article + article, dl { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line) }
+article small { margin-bottom: 14px }
+h3 { font-size: 1.54rem; margin-bottom: 4px }
+article p { margin-top: 12px }
+dl { display: grid; grid-template-columns: 30% 1fr; gap: 20px }
+dt { font-weight: 750 }
+.education p { margin-top: 8px }
+.email { font-size: clamp(1.45rem,4vw,3.25rem); letter-spacing: -.06em }
+.phone { display: block; width: fit-content; padding: 8px 0; font-size: 1.2rem }
+@media screen {
+  .actions .print-phone { display: none }
+}
+@media (max-width: 960px) {
+  body { width: 91% }
+  .actions { gap: 18px; font-size: .87rem }
+  .actions .primary { padding: 11px 14px; gap: 9px }
+  .intro { max-width: 43ch }
+  .landscape { width: 102%; margin: 0 }
+}
+@media (max-width: 800px) {
+  body { width: 89% }
+  header { flex-wrap: wrap; padding: 18px 0 4px; row-gap: 10px }
+  nav { width: 100%; order: 1; justify-content: space-between; gap: 0 }
+  .brand { gap: 8px; font-size: 1rem }
+  .brand img { width: 35px }
+  .button { padding: 8px 12px; gap: 7px }
+  .hero, .split { grid-template-columns: 1fr }
+  .hero { padding: 36px 0 16px }
+  h1 { font-size: min(12.4vw,4.8rem); margin: 15px 0 18px }
+  .intro { max-width: 56ch }
+  .landscape { margin: 6px auto 0; width: min(100%,360px) }
+  .actions { margin-top: 24px; flex-wrap: wrap }
+  section, footer, #work { padding: 40px 0 }
+  .cases { margin-top: 24px }
+  summary { grid-template-columns: 1fr auto; gap: 6px 0; padding: 24px 0 }
+  summary b { grid-area: 2 / 1; font-size: 1.8rem }
+  summary h3 { grid-area: 3 / 1 / 4 / 3; font-size: 1.22rem; margin: 6px 0 0 }
+  summary p { grid-area: 4 / 1 / 5 / 3; margin: 0 }
+  em { grid-area: 1 / 2 / 3 }
+  details > p { margin: 0 0 12px }
+  footer { align-items: start; flex-direction: column; gap: 24px }
+}
+@media (max-width: 540px) {
+  .profiles { margin-top: 4px }
+  dl { grid-template-columns: 1fr; gap: 4px }
+  dd + dt { margin-top: 14px }
+  .actions { gap: 14px; font-size: .82rem }
+  .actions a { gap: 5px }
+  .social { width: 18px }
+  .label { font-size: .68rem }
+}
+@media (max-width: 380px) {
+  .actions .primary { justify-content: center; width: 100% }
+  .actions { justify-content: space-evenly; row-gap: 6px }
+  .profiles { justify-content: space-evenly; gap: 0 }
+  header { font-size: .82rem }
+}
+@media print {
+  @page { size: A4; margin: 14mm 16mm }
+  :root { background: white; font-size: 9.5pt; line-height: 1.4 }
+  body { width: 100% }
+  header, footer, .skip, .landscape, .actions .primary, .social, em { display: none }
+  .hero, .split, summary { display: block }
+  h1 { font-size: 26pt; margin: 0 0 4px }
+  .intro { max-width: none; line-height: 1.4; font-size: 1rem }
+  .intro + .intro { display: none }
+  .actions { justify-content: start; margin: 4px 0 0; font-size: .94rem }
+  .actions::before { content: "nmhar7@gmail.com" }
+  .actions a, summary, .hero, section, #work { padding: 0 }
+  .profiles { font-size: .94rem; margin: 0 }
+  .profiles a { padding: 0 }
+  section + section { margin-top: 12px; padding-top: 8px !important }
+  h2 { font-size: 15pt; margin-bottom: 8px }
+  .cases, article + article, dl { margin-top: 8px; padding-top: 0; border: none }
+  details { border: none; margin-bottom: 6px }
+  summary small, summary b, summary h3, article h3, article strong { display: inline; font-size: 1rem; letter-spacing: 0; text-transform: none }
+  summary b::before { content: " · " }
+  summary b::after { content: " · " }
+  article h3::after { content: " / " }
+  article small { margin: 0; font-size: .78rem }
+  summary p, article p, .education p { margin: 2px 0 0; font-size: 1rem }
+  .split > div { max-width: none }
+  dl { grid-template-columns: 24% 1fr; gap: 3px }
+  dd + dt { margin: 0 }
+  h3 { font-size: 1rem }
+}
